@@ -1,0 +1,55 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { products } from '../data/products';
+
+const featuredProducts = products.slice(0, 3);
+---
+
+<MainLayout title="Home | eStore">
+	<!-- Hero Section -->
+	<div class="bg-indigo-700 text-white">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
+			<h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4">
+				Welcome to eStore
+			</h1>
+			<p class="text-xl md:text-2xl text-indigo-200 mb-8 max-w-3xl mx-auto">
+				Discover our amazing collection of premium products carefully curated just for you.
+			</p>
+			<a href="/products" class="inline-block bg-white text-indigo-700 font-bold px-8 py-3 rounded-md hover:bg-gray-100 transition-colors shadow-lg">
+				Shop Now
+			</a>
+		</div>
+	</div>
+
+	<!-- Featured Products -->
+	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+		<h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Featured Products</h2>
+
+		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+			{featuredProducts.map((product) => (
+				<div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow flex flex-col">
+					<img src={product.image} alt={product.name} class="w-full h-64 object-cover" />
+					<div class="p-6 flex flex-col flex-grow">
+						<div class="flex justify-between items-start mb-2">
+							<h3 class="text-lg font-semibold text-gray-900">{product.name}</h3>
+							<span class="text-lg font-bold text-indigo-600">${product.price.toFixed(2)}</span>
+						</div>
+						<p class="text-sm text-gray-500 mb-4 flex-grow">{product.description}</p>
+						<button class="w-full bg-indigo-600 text-white font-medium py-2 px-4 rounded hover:bg-indigo-700 transition-colors mt-auto">
+							Add to Cart
+						</button>
+					</div>
+				</div>
+			))}
+		</div>
+
+		<div class="text-center mt-12">
+			<a href="/products" class="text-indigo-600 font-semibold hover:text-indigo-800 flex items-center justify-center gap-2">
+				View All Products
+				<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+					<path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+				</svg>
+			</a>
+		</div>
+	</div>
+</MainLayout>
